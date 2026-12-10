@@ -1,5 +1,5 @@
 use gpui::{
-    App, Application, Bounds, Context, SharedString, Window, WindowBounds, WindowOptions, div,
+    App, Application, Bounds, Div, Stateful, Context, SharedString, Window, WindowBounds, WindowOptions, div,
     prelude::*, px, rgb, size,
 };
 
@@ -34,6 +34,7 @@ impl Render for HelloWorld {
                     .child(div().size_8().bg(gpui::black()))
                     .child(div().size_8().bg(gpui::white())),
             )
+            .child(button("What", "How this work?"))
     }
 }
 
@@ -53,4 +54,17 @@ fn main() {
         )
         .unwrap();
     });
+}
+
+fn button(id: &'static str, label: &'static str) -> Stateful<Div> {
+    div()
+        .id(id)
+        .px_4()
+        .py_2()
+        .rounded_md()
+        .bg(rgb(0x3f3f46))
+        .hover(|style| style.bg(rgb(0x52525b)))
+        .active(|style| style.bg(rgb(0x71717a)))
+        .cursor_pointer()
+        .child(label)
 }
